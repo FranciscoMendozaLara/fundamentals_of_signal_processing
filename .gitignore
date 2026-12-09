@@ -169,3 +169,10 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# marimo / marimo-book
+_site/
+.marimo_book_cache/
+__marimo__/
+.DS_Store
+_site_src/

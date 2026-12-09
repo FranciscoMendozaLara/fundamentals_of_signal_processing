@@ -1,52 +1,47 @@
 # Fundamentals of Signal Processing
 
-## Overview
+An interactive introduction to signal processing with Python, with an eye toward
+biomedical signals (EEG) and speech. Chapters are [marimo](https://marimo.io)
+notebooks published as a static book with
+[marimo-book](https://github.com/ljchang/marimo-book). Interactive chapters run
+in the browser via Pyodide, and widgets come from
+[wigglystuff](https://github.com/koaning/wigglystuff).
 
-This repository contains Python implementations and explanations for fundamental concepts in signal processing. The goal is to provide educational resources, practical examples, and reusable code for signal processing applications, particularly in the context of EEG-based auditory attention decoding and neuro-steered hearing devices.
+**Read online:** https://franciscomendozalara.github.io/fundamentals_of_signal_processing/
 
-## Contents
+## Layout
 
-The repository is structured into the following modules:
-
-- **Basic Signal Operations**: Sampling, quantization, and basic transformations.
-
-- **Fourier Analysis**: Discrete Fourier Transform (DFT), Fast Fourier Transform (FFT), and spectral analysis.
-
-- **Filtering Techniques**: FIR and IIR filters, convolution, and applications.
-
-- **Time-Frequency Analysis**: Wavelets, short-time Fourier transform (STFT), and spectrograms.
-
-- **EEG Signal Processing**: Preprocessing, feature extraction, and decoding techniques.
-
-## Installation & Requirements
-
-To use the scripts in this repository, install the required dependencies:
-
-```bash
-pip install -r requirements.txt
+```
+book.yml                  # book config: TOC, theme, render modes
+content/                  # chapters (.py marimo notebooks, .md pages)
+.github/workflows/        # build on PRs, deploy to GitHub Pages on main
+legacy/                   # first-edition material, being ported chapter by chapter
 ```
 
-Ensure you have Python 3.8 or later installed.
+## Development
 
-## How to Use
-
-Clone the repository and navigate to the relevant scripts:
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/your-username/Fundamentals-of-Signal-Processing.git
-cd Fundamentals-of-Signal-Processing
+uv sync --group docs                          # install everything
+uv run marimo edit content/ch06_aliasing.py   # edit a chapter
+uv run marimo-book serve                      # live-reload preview at http://127.0.0.1:8000
+uv run marimo-book build --strict             # build the static site into _site/
 ```
 
-Run individual scripts with:
+### Adding a chapter
 
-```bash
-python script_name.py
-```
+1. Port the material into `content/chNN_topic.py` as a marimo notebook.
+2. Add it to the `toc:` in `book.yml`. Use `mode: wasm` if its widgets need to
+   re-run Python in the browser. Only use packages that Pyodide ships, or
+   pure-Python ones.
+3. Check with `uv run marimo check content/` and `uv run marimo-book build --strict`.
 
-## Contributing
+## Deployment
 
-Contributions are welcome! Please fork the repository, create a new branch, and submit a pull request with improvements or additional examples.
+Pushes to `main` build and deploy via `.github/workflows/deploy.yml`. One-time
+setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT. See [LICENSE](LICENSE).

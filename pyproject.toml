@@ -1,0 +1,15 @@
+[project]
+name = "fundamentals-of-signal-processing"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "marimo>=0.25",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "wigglystuff>=0.6.3",
+]
+
+[dependency-groups]
+docs = [
+    "marimo-book>=0.1.48",
+]

@@ -1,0 +1,30 @@
+title: Fundamentals of Signal Processing
+description: An interactive introduction to signal processing with Python, built from marimo notebooks.
+authors:
+  - name: Carlos Francisco Mendoza Lara
+license: MIT
+repo: https://github.com/FranciscoMendozaLara/fundamentals_of_signal_processing
+branch: main
+url: https://franciscomendozalara.github.io/fundamentals_of_signal_processing/
+
+launch_buttons:
+  molab: true
+  github: true
+  download: true
+
+# Notebooks run in the uv environment that runs marimo-book (see pyproject.toml).
+dependencies:
+  mode: env
+
+defaults:
+  suppress_warnings: true
+
+toc:
+  - file: content/index.md
+    title: Home
+  - section: Sampling and Frequency
+    children:
+      # wasm: the chapter's widgets drive Python recomputation in the browser.
+      - file: content/ch06_aliasing.py
+        title: "6. Sampling and Aliasing"
+        mode: wasm
